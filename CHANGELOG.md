@@ -4,6 +4,24 @@ All notable changes to `kingdom` (formerly `claude-kingdom`) are documented here
 
 ---
 
+## [0.46.1] - 2026-12-14
+
+Bug-fix and plugin-spec refresh. A full sweep of the kit (bash and zsh syntax on every helper and every runnable doc block, shellcheck, the manifest against the files on disk, the rule registry, every `render_card` target and variant, every relative link) found two real bugs. The manifests were then checked with `claude plugin validate --strict --profile directory` against the current Claude Code plugin spec, and every stale count was brought up to v0.46.
+
+### Fixed
+
+- **Tier-2 gate passed on zero checks under zsh.** `run_tier2_gate` and `run_tier2_on_story` built their jq filter as `".gate.$key[]?"`. zsh, the shell Claude Code runs on macOS, reads `$key[...]` as an array subscript and stops with `invalid subscript`, so jq never ran and the command list came back empty. `run_tier2_gate` then returned 0: the overlay gate that push approval depends on passed without running a single command. `run_tier2_on_story` hit its ran-zero guard instead, so every story gate failed closed. Both now pass the key with `jq --arg k "$key" '.gate[$k][]?'`, which is shell-agnostic. Verified in zsh and bash: a failing `smoke` command now fails both gates (rc 1), and a passing config passes both (rc 0).
+- **Workspace-only `/kingdom:init` printed the whole scaffold card.** `init` calls `render_card "scaffold-success/workspace-only"`, but the card kept that variant under a `## Workspace-only variant` heading. `render_card` matches only `###` headings, by first word, so the lookup never matched and fell back to the full file (both templates, an empty `${PROJECT}`, the variables table). The card now carries a `## Variants` section with `### Workspace (...)`, the format `cards/README.md` already documents; the variant renders on its own.
+
+### Changed
+
+- **Plugin manifests, current spec.** `marketplace.json` gains the marketplace-level `description` the validator asks for, and the plugin entry's `source` is now `"./"`, the documented form for a plugin that lives in its own marketplace repo (it was a second clone of the same repo by URL). `plugin.json` gains `repository` and states its license as the SPDX id `MIT` (matching `LICENSE`).
+- **Stale counts brought up to v0.46.** `plugin.json` description (12 commands including `:self-learn`, 29 cards), `.kingdom/.setting/index.md` (`R01`…`R57`, 106 helpers with 58 core, 29 cards), `rules.md` and R14 (`R01`…`R57`), `roles/king.md` "Context loaded" sample (57 rules), README docs table (`R01-R57`), and the `init.md` copy comments.
+
+### Not changed (checked)
+
+- **`commands/` stays.** The spec still loads `commands/` and recommends `skills/<name>/SKILL.md` for new plugins. A trial move on a copy kept every `/kingdom:*` name but changed no validator result (the host-reachability note moves from commands to skills unchanged), so the 89 cross-references to `commands/*.md` were left as they are.
+
 ## [0.46.0] — 2026-06-25
 
 Rule-adherence release. Driven by the core consumer complaint: *the rules exist but agents don't follow them* — they read the rules once at session start, then drift over a long session and ignore all 57. The fix is **settings-free per-cycle rule re-injection**, chosen explicitly because a `UserPromptSubmit`/`PreToolUse` hook (the only harness-enforced option) lives in `.claude/settings.json` and would fire on **non-kingdom** sessions too — rejected. Instead the kingdom re-injects the rules through its OWN prompt stream, so it is active only while the kingdom is running and never touches the user's settings.
