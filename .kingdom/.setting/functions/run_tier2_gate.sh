@@ -10,7 +10,9 @@ run_tier2_gate () {
     while IFS= read -r cmd; do
       [ -z "$cmd" ] && continue
       ( cd "${PROJ:-$PWD}" && eval "$cmd" ) || ok=1
-    done < <(jq -r ".gate.$key[]?" "$kjson" 2>/dev/null)
+    # Key passed via --arg, never spliced into the jq program: zsh reads "$key[]" as an
+    # array subscript ("invalid subscript"), jq never ran, and the gate passed on ZERO checks.
+    done < <(jq -r --arg k "$key" '.gate[$k][]?' "$kjson" 2>/dev/null)
   done
   return $ok
 }

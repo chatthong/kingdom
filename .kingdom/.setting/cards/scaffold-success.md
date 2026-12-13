@@ -35,7 +35,9 @@
 
 `init` no longer takes shape flags (v0.33.0): the project is scaffolded with `kingdom.json` defaults. Shape is chosen per-session at `/kingdom:work` (`worker=N`, `lane=N`, `senior=N`, …) or by editing `kingdom.json`.
 
-## Workspace-only variant
+## Variants
+
+### Workspace (workspace-only mode, `render_card "scaffold-success/workspace-only"`)
 
 When `/kingdom:init` runs without a `project` arg (workspace-only mode), use this slimmer variant:
 

@@ -27,7 +27,7 @@ context window, 10M token context, multi-session context, claude max plan.
 
 <br/>
 
-![Version](https://img.shields.io/badge/version-0.46.0-success)
+![Version](https://img.shields.io/badge/version-0.46.1-success)
 ![Record](https://img.shields.io/badge/record-606M%20tokens%2Fday-ff6b35)
 ![License](https://img.shields.io/badge/license-see%20LICENSE-blue)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-purple)
@@ -427,7 +427,7 @@ kingdom drives one terminal workspace per lane. The backend is **auto-detected a
 | How it works: King's role, lane mechanics, 4-step closer | [`docs/how-it-works.md`](docs/how-it-works.md) |
 | Why: the problem kingdom solves | [`docs/why.md`](docs/why.md) |
 | FAQ | [`docs/faq.md`](docs/faq.md) |
-| Rules: priority-tiered enforceable rules (R01-R56) | [`.kingdom/.setting/rules.md`](.kingdom/.setting/rules.md) |
+| Rules: priority-tiered enforceable rules (R01-R57) | [`.kingdom/.setting/rules.md`](.kingdom/.setting/rules.md) |
 | Internal role specs (King reads these at session start) | [`.kingdom/.setting/`](.kingdom/.setting/) |
 | Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
 

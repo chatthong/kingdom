@@ -744,7 +744,7 @@ The King synthesises this into a brief "context loaded" line in the kickoff outp
 
 ```
 👑 Context loaded:
-   • Kingdom rules         (rules/index.md — 55 rules, 10 Tier-1 read in full)
+   • Kingdom rules         (rules/index.md — 57 rules, 10 Tier-1 read in full)
    • Workspace CLAUDE.md   (my-workspace — multi-project workspace, N projects)
    • Project CLAUDE.md     (my-app — <stack>, develop→main flow)
    • Project README/docs   (my-app — README + docs/ index)
@@ -764,7 +764,7 @@ Then the watchman state read happens (per § "Mandatory reads" above). The combi
 👑 Good morning.
 
 Context loaded:
-   • Kingdom rules         (rules/index.md — 55 rules, 10 Tier-1 read in full)
+   • Kingdom rules         (rules/index.md — 57 rules, 10 Tier-1 read in full)
    • Workspace CLAUDE.md   (my-workspace — multi-project workspace, N projects)
    • Project CLAUDE.md     (my-app — <stack>, develop→main flow)
    • Project README/docs   (my-app — README + docs/ index)

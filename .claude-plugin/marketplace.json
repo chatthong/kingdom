@@ -3,15 +3,13 @@
   "owner": {
     "name": "chatthong"
   },
+  "description": "The kingdom plugin: a multi-agent orchestration kit for Claude Code. One King coordinates worker lanes in their own git worktrees, and every push waits for your word.",
   "plugins": [
     {
       "name": "kingdom",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/chatthong/kingdom.git"
-      },
+      "source": "./",
       "description": "Multi-agent orchestration kit for Claude Code — parallel AI coding with Git worktrees and native cmux.app. 👑 King + 🎓 seniors + 👷 workers + 🧑‍💼 co-workers + 🕵️ watchmen + 🐱 sub-agents. Story pods: parallel workers per story, reviewed as a unit, one PR. Audit-first, human-gated, domain-agnostic.",
-      "version": "0.46.0"
+      "version": "0.46.1"
     }
   ]
 }

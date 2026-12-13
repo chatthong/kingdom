@@ -14,7 +14,9 @@ run_tier2_on_story () {
       [ -z "$cmd" ] && continue
       ran=$((ran + 1))
       ( cd "$wt" && eval "$cmd" ) || { echo "❌ Tier-2 ($key) failed on story branch: $cmd" >&2; ok=0; }
-    done < <(jq -r ".gate.$key[]?" "$kjson" 2>/dev/null)
+    # Key passed via --arg, never spliced into the jq program: zsh reads "$key[]" as an
+    # array subscript ("invalid subscript"), jq never ran, and every story gate failed closed.
+    done < <(jq -r --arg k "$key" '.gate[$k][]?' "$kjson" 2>/dev/null)
   done
   # Gates must never pass vacuously: zero commands across tests/smoke/lint = misconfig.
   [ "$ran" -eq 0 ] && { echo "❌ run_tier2_on_story: no gate.tests/smoke/lint commands in $kjson — failing closed (a gate must verify something)" >&2; return 1; }
